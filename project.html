@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strongly Typed</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    background:#fff;
+    color: #555555;
+}
+
+.topbar{
+    background:#3d4350;
+    padding:12px 20px;
+    display:flex;
+    align-items:center;
+}
+
+.logo{
+    color:white;
+    font-size:20px;
+    font-weight:bold;
+}
+
+.devices{
+    display:flex;
+    gap:5px;
+    margin-left:30px;
+}
+
+.devices a{
+    color:white;
+    text-decoration:none;
+    padding:15px 25px;
+    background:#4b5160;
+    margin:0 3px;
+    border-radius:4px;
+    display:inline-block;
+}
+
+.devices a:hover{
+    background:#5b6273;
+}
+
+.actions{
+    margin-left:auto;   
+    display:flex;
+    gap:10px;
+}
+
+.actions a{
+    text-decoration:none;
+    padding:15px 30px;
+    border-radius:4px;
+    color:white;
+    font-weight:bold;
+}
+
+.post-action{ background:#2b303b; }
+.back{ background:#4b5160; }
+.download{ background:#ea7b72; }
+
+.navbar{
+    display:flex;
+    justify-content:center;
+    gap:60px;
+    padding:40px 20px;
+}
+
+.nav-item{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:14px;
+    letter-spacing:4px;
+    text-transform:uppercase;
+}
+
+.circle{
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    background:#1e2430;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.logo-section{
+    text-align:center;
+    padding:60px 20px 20px 20px;
+}
+
+.logo-section h1{
+    font-size:80px;
+    letter-spacing:12px;
+    color:#c43b3b;
+    text-shadow:2px 2px #999;
+}
+
+.logo-section p{
+    margin-top:20px;
+    letter-spacing:4px;
+    color:#666;
+    font-size:14px;
+}
+
+.line{
+    width:80%;
+    height:1px;
+    background:#ddd;
+    margin:30px auto;
+}
+
+.container{
+    width:90%;
+    margin:0 auto;
+    display:flex;
+    gap:60px;
+    padding:20px 0;
+}
+
+.left{
+    flex:2;
+}
+
+.right{
+    flex:1;
+}
+
+.features{
+    text-align:center;
+    padding:40px 20px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+.features h2{
+    letter-spacing:5px;
+    color:#777;
+    margin-bottom:40px;
+}
+
+.card-wrapper {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    width: 100%;
+}
+
+.card{
+    width:300px;
+    text-align: left;
+}
+
+.card img{
+    width:100%;
+    border:8px solid #f4f4f4;
+}
+
+.card h3{
+    margin:20px 0 10px 0;
+    color:#666;
+    font-size: 18px;
+}
+
+.card p{
+    color:#888;
+    line-height:1.6;
+    font-size: 15px;
+}
+
+.hero-btn-container {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin: 40px 0 100px 0;
+}
+
+.btn-tellmore {
+    display: block;
+    background: #ef8a7e;
+    color: white;
+    text-decoration: none;
+    padding: 18px 50px;
+    border-radius: 5px;
+    letter-spacing: 2px;
+    font-weight: bold;
+    width: 250px;
+    text-align: center; 
+    box-shadow: 0 4px 0 rgba(0,0,0,0.1);
+}
+
+.btn-tellmore:hover {
+    background: #df796d;
+}
+
+.button, 
+.btn-left-align,
+.learn-btn {
+    display: block !important;
+    width: fit-content !important;
+    background-color: #ea786a !important; 
+    color: #ffffff !important;
+    padding: 14px 35px !important;
+    border-radius: 5px !important;
+    font-size: 14px !important;
+    font-weight: bold !important;
+    letter-spacing: 2px !important;
+    text-transform: uppercase !important;
+    text-decoration: none !important;
+    border: none !important;
+    cursor: pointer !important;
+    margin-top: 25px !important;
+    margin-left: 0px !important;
+    margin-right: auto !important;
+    box-shadow: 0 3px 0 rgba(0,0,0,0.15);
+}
+
+.button:hover,
+.btn-left-align:hover,
+.learn-btn:hover {
+    background-color: #df695b !important;
+}
+
+.banner{
+    height:350px;
+    background:url('https://images.unsplash.com/photo-1449824913935-59a10b8d2000?q=80&w=1600&auto=format&fit=crop') center/cover;
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.banner::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:rgba(60,60,80,0.55);
+}
+
+.content{
+    position:relative;
+    color:white;
+    text-align:center;
+    z-index:1;
+}
+
+.content h1{
+    font-size:2.2rem;
+    letter-spacing:8px;
+    line-height:1.6;
+    font-weight:300;
+    text-transform:uppercase;
+}
+
+.left-bracket,
+.right-bracket{
+    position:absolute;
+    width:40px;
+    height:140px;
+    border-color:rgba(255,255,255,0.2);
+}
+
+.left-bracket{
+    left:11%;
+    border-left:4px solid rgba(255,255,255,0.2);
+    border-top:4px solid rgba(255,255,255,0.2);
+    border-bottom:4px solid rgba(255,255,255,0.2);
+}
+
+.right-bracket{
+    right:11%;
+    border-right:4px solid rgba(255,255,255,0.2);
+    border-top:4px solid rgba(255,255,255,0.2);
+    border-bottom:4px solid rgba(255,255,255,0.2);
+}
+
+.post-section {
+    width: 90%;
+    margin: 80px auto;
+    display: flex;
+    gap: 60px;
+}
+
+.left-post {
+    flex: 2;
+}
+
+.left-post h2 {
+    font-size: 26px;
+    font-weight: 400; 
+    color: #1e293b; 
+    line-height: 1.5;
+    letter-spacing: 3px;
+    text-transform: uppercase; 
+    margin-bottom: 25px;
+}
+
+.left-post img {
+    width: 100%;
+    display:block;
+    margin: 20px 0;
+    border: 6px solid #ececec;
+}
+
+.left-post h3 {
+    color: #777;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.left-post p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #555555; 
+    margin-bottom: 25px;
+} 
+
+.right-post {
+    flex: 1;
+    padding-top: 10px;
+    background: transparent !important;
+}
+
+.timeline-item {
+    margin-bottom: 35px;
+    text-align: left;
+    background: transparent !important; 
+    padding: 0 !important;               
+    border: none !important;             
+    box-shadow: none !important;         
+}
+
+.date-badge {
+    background-color: transparent !important; 
+    color: #ea786a !important;            
+    padding: 0 !important;
+    display: block !important;
+    font-size: 14px !important;
+    font-weight: bold !important;
+    letter-spacing: 2px !important;
+    margin-bottom: 10px !important;
+    text-transform: uppercase;
+}
+
+.timeline-item h3 {
+    font-size: 19px !important;
+    letter-spacing: 2px !important;
+    color: #3d4350 !important;
+    text-transform: uppercase !important;
+    margin-bottom: 15px !important;
+    font-weight: bold !important;
+}
+
+.timeline-item p {
+    color: #777777 !important; 
+    line-height: 1.7 !important;
+    font-size: 15px !important;
+    margin-bottom: 0px !important;
+}
+
+.timeline-hr {
+    margin: 30px 0 !important;
+    border: none !important;
+    border-top: 1px solid #dbdcdd !important; 
+}
+
+.left h2 {
+    font-size:24px;
+    letter-spacing:2px;
+    color:#6f7680;
+    line-height:1.5;
+    font-weight:300;
+    margin-bottom:30px;
+    text-transform: uppercase;
+}
+
+.big-img {
+    width:100%;
+    height:380px;
+    object-fit:cover;
+    border:8px solid #ececec;
+}
+
+.right h3 {
+    color:#6f7680;
+    letter-spacing:4px;
+    margin-bottom:25px;
+    text-transform: uppercase;
+}
+
+.small-img {
+    width:100%;
+    height:230px;
+    object-fit:cover;
+    border:8px solid #ececec;
+    margin-bottom:20px;
+}
+
+.right p, .left p {
+    color:#555555;
+    line-height:1.9;
+    font-size:16px;
+    margin-bottom: 25px;
+}
+
+.side-title {
+    color:#6f7680;
+    font-size:24px;
+    letter-spacing:4px;
+    text-transform:uppercase;
+    margin-bottom:30px;
+}
+
+.right hr {
+    border:none;
+    border-top:1px solid #d8d8d8;
+    margin-bottom:35px;
+}
+
+.image-box {
+    display:flex;
+    gap:30px;
+    margin-bottom:25px;
+    align-items: flex-start;
+}
+
+.image-box img {
+    width:180px;
+    height:180px;
+    border:8px solid #ececec;
+    object-fit:cover;
+    flex-shrink: 0;
+}
+
+.small-text {
+    font-size:15px;
+    line-height:1.7;
+    color:#666;
+}
+
+.contact-section {
+    width: 90%;
+    max-width: 1200px;
+    margin: 80px auto;
+}
+
+.contact-title {
+    text-align: center;
+    font-size: 24px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #3d4350;
+    margin-bottom: 50px;
+}
+
+.contact-title span {
+    font-weight: bold;
+    color: #1e293b;
+}
+
+.contact-container {
+    display: flex;
+    gap: 80px;
+    align-items: flex-start;
+}
+
+.contact-form {
+    flex: 1.2;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+
+.contact-form input, 
+.contact-form textarea {
+    width: 100%;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.03);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 4px;
+    font-size: 15px;
+    outline: none;
+    box-sizing: border-box;
+    transition: background 0.3s;
+}
+
+.contact-form input:focus, 
+.contact-form textarea:focus {
+    background: #ffffff;
+    border-color: #ea786a;
+}
+
+.contact-info {
+    flex: 1;
+}
+
+.info-text {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px 40px;
+}
+
+.info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    font-size: 14px;
+    color: #555;
+    line-height: 1.5;
+}
+
+.info-item p {
+    margin: 0;
+}
+
+.info-circle {
+    width: 36px;
+    height: 36px;
+    background: #3d495d;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.contact-form .button {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+@media (max-width: 992px) {
+    .navbar {
+        gap: 30px;
+        flex-wrap: wrap;
+    }
+    .card-wrapper {
+        flex-wrap: wrap;
+        gap: 30px;
+    }
+    .container, .post-section, .contact-container {
+        flex-direction: column;
+        gap: 40px;
+    }
+    .left-bracket, .right-bracket {
+        display: none; 
+    }
+    .big-img, .small-img {
+        height: auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .topbar {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+    .devices, .actions {
+        margin: 0 auto;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .logo-section h1 {
+        font-size: 40px;
+        letter-spacing: 6px;
+    }
+    .features h2 {
+        font-size: 20px;
+    }
+    .card {
+        width: 100%;
+    }
+    .content h1 {
+        font-size: 1.4rem;
+        letter-spacing: 4px;
+        padding: 0 15px;
+    }
+    .banner {
+        height: auto;
+        padding: 60px 0;
+    }
+    .form-row {
+        flex-direction: column;
+        gap: 20px;
+    }
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+    .image-box {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+    <div class="logo">Strongly Typed</div>
+    <div class="devices">
+        <a href="#">Desktop</a>
+        <a href="#">Tablet</a>
+        <a href="#">Tablet (Portrait)</a>
+        <a href="#">Mobile</a>
+    </div>
+    <div class="actions">
+        <a href="#" class="post-action">Post</a>
+        <a href="#" class="back">Back</a>
+        <a href="#" class="download">Download (506,713)</a>
+    </div>
+</div>
+
+<div class="navbar">
+    <div class="nav-item">
+        <div class="circle">🏠</div>
+        <span>Introduction</span>
+    </div>
+    <div class="nav-item">
+        <div class="circle">⬇</div>
+        <span>Dropdown</span>
+    </div>
+    <div class="nav-item">
+        <div class="circle">⚙</div>
+        <span>Left Sidebar</span>
+    </div>
+    <div class="nav-item">
+        <div class="circle">📄</div>
+        <span>Right Sidebar</span>
+    </div>
+    <div class="nav-item">
+        <div class="circle">🏢</div>
+        <span>No Sidebar</span>
+    </div>
+</div>
+
+<div class="logo-section">
+    <h1>STRONGLY TYPED</h1>
+    <p>A RESPONSIVE HTML5 SITE TEMPLATE, MANUFACTURED BY HTML5 UP</p>
+</div>
+
+<div class="line"></div>
+
+<section class="features">
+    <h2>GENTLEMEN, BEHOLD! THIS IS STRONGLY TYPED!</h2>
+    <div class="card-wrapper">
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?w=600" alt="Books">
+            <h3>OKAY, SO WHAT IS THIS?</h3>
+            <p>This is Strongly Typed, a free responsive template by HTML5 UP. Free for personal and commercial use under the CCA 3.0 license.</p>
+        </div>
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600" alt="Bread">
+            <h3>NICE! WHAT IS HTML5 UP?</h3>
+            <p>HTML5 UP is a side project of AJ (=me). I started it as a way to both test my responsive tools and sharpen up my coding and design skills a bit.</p>
+        </div>
+        <div class="card">
+            <img src="https://html5up.net/uploads/demos/strongly-typed/images/pic03.jpg" alt="Flower">
+            <h3>WHAT'S THIS BUILT WITH?</h3>
+            <p>Responsive Tools is a simple set of tools for building responsive sites and apps. All of my templates at HTML5 UP are built using these tools.</p>
+        </div>
+    </div>
+</section>
+
+<div class="hero-btn-container">
+    <a href="#" class="btn-tellmore">TELL ME MORE</a>
+</div>
+
+<section class="banner">
+    <div class="left-bracket"></div>
+    <div class="content">
+        <h1>
+            USE THIS SPACE FOR <b>PROFOUND THOUGHTS.</b><br>
+            OR AN ENORMOUS AD. WHATEVER.
+        </h1>
+    </div>
+    <div class="right-bracket"></div>
+</section>
+
+<section class="post-section">
+    <div class="left-post">
+        <h2>I DON'T WANT TO SAY <strong>IT'S THE ALIENS</strong> ...<br>BUT IT'S THE ALIENS.</h2>
+        <img src="https://html5up.net/uploads/demos/strongly-typed/images/pic05.jpg" alt="Book Image">
+        <h3>I MEAN ISN'T IT POSSIBLE?</h3>
+        <p>Phasellus laoreet massa id justo mattis pharetra. Fusce suscipit ligula vel quam viverra sit amet mollis tortor congue. Sed quis mauris sit amet magna accumsan tristique. Curabitur leo nibh, rutrum eu malesuada in, tristique at erat lorem ipsum dolor sit amet lorem ipsum sed consequat magna tempus veroeros lorem sed tempus aliquam lorem ipsum veroeros consequat magna tempus lorem ipsum consequat.amet lorem ipsum sed consequat magna tempus veroeros lorem sed tempus aliquam lorem ipsum veroeros consequat magna tempus lorem ipsum consequat Phasellus laoreet massa id justo mattis pharetra. Fusce suscipit ligula vel quam viverra sit amet mollis tortor congue. Sed quis mauris sit amet magna accumsan tristique. Curabitur leo nibh, rutrum eu malesuada in tristique.</p>
+        <a href="#" class="button">Continue Reading</a>
+    </div>
+
+    <div class="right-post">
+        <div class="timeline-item">
+            <span class="date-badge">JULY 30</span>
+            <h3>JUST ANOTHER POST</h3>
+            <p>Lorem ipsum dolor odio facilisis convallis. Etiam non nunc vel est suscipit convallis non id orci lorem ipsum sed magna consequat feugiat lorem dolore.</p>
+        </div>
+        <hr class="timeline-hr">
+        <div class="timeline-item">
+            <span class="date-badge">JULY 28</span>
+            <h3>AND ANOTHER POST</h3>
+            <p>Lorem ipsum dolor odio facilisis convallis. Etiam non nunc vel est suscipit convallis non id orci lorem ipsum sed magna consequat feugiat lorem dolore.</p>
+        </div>
+        <hr class="timeline-hr">
+        <div class="timeline-item">
+            <span class="date-badge">JULY 24</span>
+            <h3>ONE MORE POST</h3>
+            <p>Lorem ipsum dolor odio facilisis convallis. Etiam non nunc vel est suscipit convallis non id orci lorem ipsum sed magna consequat feugiat lorem dolore.</p>
+        </div>
+    </div>
+</section>
+
+<div class="container">
+    <div class="left">
+        <h2>BY THE WAY, MANY THANKS TO <b>REGULARJANE</b><br>FOR THESE AWESOME DEMO PHOTOS</h2>
+        <img src="https://images.unsplash.com/photo-1458560871784-56d23406c091?w=1200" class="big-img">
+    </div>
+    <div class="right">
+        <h3>SOMETHING OF NOTE</h3>
+        <img src="https://images.unsplash.com/photo-1521295121783-8a321d551ad2?w=600" class="small-img">
+        <p>Phasellus sed laoreet massa id justo mattis pharetra. Fusce suscipit ligula vel quam viverra sit amet mollis tortor congue magna lorem ipsum dolor et quisque ut odio facilisis convallis.</p>
+        <a href="#" class="btn-left-align">LEARN MORE</a>
+    </div>
+</div>
+
+<div class="container">
+    <div class="left">
+        <h2>YOU SHOULD PROBABLY CHECK OUT HER WORK</h2>
+        <p>Phasellus laoreet massa id justo mattis pharetra. Fusce suscipit ligula vel quam viverra sit amet mollis tortor congue. Sed quis mauris sit amet magna accumsan tristique. Curabitur leo nibh, rutrum eu malesuada in, tristique at erat lorem ipsum dolor sit amet.lorem ipsum sed consequat consequat magna tempus lorem ipsum consequat Phasellus laoreet massa id in, tristique at erat lorem ipsum dolor sit amet lorem ipsum sed consequat magna tempus veroeros lorem sed tempus aliquam lorem ipsum veroeros consequat magna tempus lorem ipsum consequat Phasellus laoreet massa id justo mattis pharetra. Fusce suscipit ligula vel quam viverra sit amet mollis tortor congue. Sed quis mauris sit amet magna accumsan tristique. Curabitur leo nibh, rutrum malesuada.</p>
+        <p>Erat lorem ipsum veroeros consequat magna tempus lorem ipsum consequat. Phasellus laoreet massa id justo mattis pharetra. Fusce suscipit ligula vel quam viverra sit amet mollis tortor congue.Sed quis mauris sit amet magna accumsan tristique. Curabitur leo nibh, rutrum eu malesuada in, tristique at erat. Curabitur leo nibh, rutrum eu malesuada in, tristique at erat lorem ipsum dolor sit amet lorem ipsum sed consequat magna tempus veroeros lorem sed tempus aliquam lorem ipsum veroeros consequat magna tempus.</p>
+        <a href="#" class="btn-left-align">CONTINUE READING</a>
+    </div>
+    <div class="right">
+        <hr>
+        <h3 class="side-title">SOMETHING OF LESS NOTE</h3>
+        <div class="image-box">
+            <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=600" alt="flower">
+            <div class="small-text">
+                Phasellus sed laoreet massa id justo mattis pharetra.Fusce suscipit ligula vel quam viverra sit amet mollis tortor congue magna lorem ipsum dolor et quisque ut odio facilisis convallis. Fusce suscipit ligula vel quam viverra sit amet.
+            </div>
+        </div>
+        <p class="small-text">
+            Lorem ipsum dolor et quisque ut odio facilisis convallis. Etiam non nunc vel est suscipit convallis non id orci.
+        </p>
+        <a href="#" class="learn-btn">LEARN MORE</a>
+    </div>
+</div>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+<section class="contact-section">
+    <h2 class="contact-title">Questions or Comments? <span>Get in touch:</span></h2>
+    
+    <div class="contact-container">
+        <form class="contact-form">
+            <div class="form-row">
+                <input type="text" placeholder="Name" required>
+                <input type="email" placeholder="Email" required>
+            </div>
+            <textarea placeholder="Message" rows="6" required></textarea>
+            <button type="submit" class="button"><i class="fa-solid fa-envelope" style="margin-right: 10px;"></i> Send Message</button>
+        </form>
+
+        <div class="contact-info">
+            <p class="info-text">Erat lorem ipsum veroeros consequat magna tempus lorem ipsum co Phasellamet mollis tortor congue. Sed quis mauris sit amet magna ac tristique. Curabitur leo nibh, rutrum eu malesuada.</p>
+            
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-circle"><i class="fa-solid fa-house"></i></div>
+                    <div>
+                        <p>1234 Somewhere Road</p>
+                        <p>Nashville, TN 00000</p>
+                        <p>USA</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-circle"><i class="fa-brands fa-twitter"></i></div>
+                    <div><p>@untitled</p></div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-circle"><i class="fa-solid fa-phone"></i></div>
+                    <div><p>(000) 000-0000</p></div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-circle"><i class="fa-brands fa-instagram"></i></div>
+                    <div><p>instagram.com/untitled</p></div>
+                </div>
+                <div class="info-item">
+                    <div class="info-circle"><i class="fa-solid fa-envelope"></i></div>
+                    <div><p>info@untitled.tld</p></div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-circle"><i class="fa-brands fa-dribbble"></i></div>
+                    <div><p>dribbble.com/untitled</p></div>
+                </div>
+                <div></div>
+                <div class="info-item">
+                    <div class="info-circle"><i class="fa-brands fa-facebook-f"></i></div>
+                    <div><p>facebook.com/untitled</p></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+</body>
+</html>
+
+
+
